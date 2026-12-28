@@ -1,46 +1,54 @@
-# Sakura Wars (Dreamcast): English translations
+# Sakura Wars: Kinematron Flower Division Mail — English translation (Dreamcast)
 
-Fan translations of the Japanese Dreamcast *Sakura Taisen* games, made from the Japanese text with one shared glossary, so names, places and
-terms stay the same from game to game.
+A fan translation of *Sakura Taisen Kinematron Hanagumi Mail* (Sega / Red, Dreamcast), サクラ大戦 キネマトロン花組メール. **Version 1.0**, 1 disc.
 
-| Game | State |
+The e-mail program of the series: write illustrated letters with stamps, stationery and pictures of the Flower Division.
+
+![Sakura Wars: Kinematron Flower Division Mail in English](docs/media/sakura-wars-kinematron-en.gif)
+
+| | | |
+|---|---|---|
+| ![](docs/media/01_title.png) | ![](docs/media/02_dial.png) | ![](docs/media/03_write-mail.png) |
+| ![](docs/media/04_editor.png) | ![](docs/media/05_letter-menu.png) | ![](docs/media/06_letter-paper.png) |
+| ![](docs/media/07_letter.png) | ![](docs/media/08_stamps.png) | ![](docs/media/09_network.png) |
+
+## Translation status
+
+| Part | Status |
 |---|---|
-| Sakura Wars (2000, 2 discs) | Complete, see below |
-| Sakura Wars 2 (2000, 3 discs) | Next |
-| Sakura Wars 3 (2001, 3 discs), 4 (2002) | Planned |
-| Ogami's story: *Oogami Ichirou Funtou-ki* (2000, 2 discs) | Planned |
-| *Kinematron Hanagumi Mail* and the two *Sakura Taisen Online* discs | Planned |
+| Menus, messages, help, address book, album | English |
+| Stamps, stationery and letter tools | English |
+| On-screen kana keyboard | Japanese kana, plus Latin letters and digits (keys in English) |
+| Dream Passport web browser on the disc | Japanese |
 
-## Sakura Wars
-| Part | State |
-|---|---|
-| Story, choices, free-roaming scenes, battles, "Long Day at the Theater" | English |
-| Menus, save screens, minigames (hanafuda, cooking, cleaning...), VMU screens, disc change | English |
-| Movies | Subtitles, redrawn title cards and previews |
-| Staff roll and end cards | English |
-| Dream Passport web browser on disc 1 | Japanese |
-| Signs, letters and logos inside the artwork, flashing kanji of the final attack | Japanese |
+No honorifics. One glossary keeps names, places and terms the same in all eight Dreamcast games of the series.
 
-No honorifics. The text was written from the Japanese; nothing comes from the fan translations of the Saturn version.
+The other games: [Sakura Wars](https://github.com/second-save/sakura-wars-1-en), [Sakura Wars 2](https://github.com/second-save/sakura-wars-2-en), [Sakura Wars 3](https://github.com/second-save/sakura-wars-3-en), [Sakura Wars 4](https://github.com/second-save/sakura-wars-4-en), [The Struggles of Ichiro Ogami](https://github.com/second-save/struggles-of-ichiro-ogami-en), [Sakura Wars Online](https://github.com/second-save/sakura-wars-online-en).
 
-### Applying the patch
-You need your own GDI images of both discs. See the README in the zip; in short, for each disc:
+## Applying the patch
+You need your own copy of the game as GDI. On each disc only the last data track changes:
+
+| track3.bin | Japanese SHA-1 | patched SHA-1 |
+|---|---|---|
+| Disc 1 | `ee736d9ad11e5e6e63eba4978641d95146594ade` | `d040a9f189207f8388e2fd712e981863c823d167` |
+
+Download the zip from the [Releases page](https://github.com/second-save/sakura-wars-kinematron-en/releases/latest) and apply it with [xdelta3](https://github.com/jmacd/xdelta) or [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher):
 
 ```
-xdelta3 -d -s track03.bin disc1-track03.xdelta track03.en.bin
+xdelta3 -d -s track3.bin disc1-track03.xdelta track3.en.bin   # Disc 1
 ```
 
-<!-- sha1 table: dist/sw1-sha1.md -->
+Put each new file in place of `track3.bin`, under the same name, and keep the `.gdi` and the other tracks. A checksum error means your image is a different dump.
 
-### Known issues
-- Not tested on a real console, only in Flycast. Every story scene was proofread as text, but not every one was seen on screen.
-- Movie dialogue was transcribed from sound; a few short lines are uncertain.
-- Staff names are romanized from kanji; readings of less known people are guesses.
+## Known issues
+- Tested in the Flycast emulator only, not on a real Dreamcast. It was checked by jumping to scenes and battles, not by playing from start to finish. If a line overflows, reads wrong or a scene misbehaves, please open an issue with a screenshot.
+- The mail service closed long ago: letters can be made and saved, but sending and receiving are gone and could not be tested.
+- Unused leftovers of other mail programs on the disc stay as they are.
+- Saves from the Japanese version were not tested with the patch: start a new game.
 
 ## Building from source
-Python 3 with `numpy` and `pillow`, ffmpeg, xdelta3, and your own discs. `AGENTS.md` lists the commands, `docs/status.md` the state,
-`glossary.md` the names.
+This repository holds the shared source of all eight translations. Python 3 with `numpy` and `pillow`, ffmpeg, xdelta3 and your own discs; `AGENTS.md` lists the commands, `docs/status.md` what was checked, `docs/formats-*.md` the file formats, `glossary.md` the names.
 
-Unofficial fan work, not affiliated with Sega or Red. No game data is distributed. Translated with AI assistance (Claude) and checked in the emulator.
+Unofficial fan work, not affiliated with Sega or Red. No game data is distributed: do not ask for discs or pre-patched images. Translated with AI assistance (Claude) and checked in the emulator.
 
 If you enjoy it: [ko-fi.com/second_save](https://ko-fi.com/second_save)
